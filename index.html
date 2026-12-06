@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c2d"><meta name="description" content="Discover traditional Andhra pickles, karam podis, homemade sweets and savoury snacks from Attha Kodals Homemade Foods.">
+<title>Attha Kodals Homemade Foods | Tradition in Every Taste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="upgrade.css">
+</head>
+<body>
+<div class="announcement">A little taste of home, wherever you are <span>✦</span> Orders via WhatsApp available</div>
+<header class="site-header">
+ <a class="brand" href="#"><img src="assets/brand-logo-master.jpg" alt="Attha Kodals Homemade Foods logo"><span><b>ATTHA KODALS</b><small>HOMEMADE FOODS</small></span></a>
+ <nav><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#promise">Our Promise</a><a href="#contact">Contact</a></nav>
+ <button class="cart-button" id="openCart" aria-label="Open shopping cart">Bag <span id="cartCount">0</span></button>
+ <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+<section class="category-browse" aria-label="Browse food categories">
+ <div class="category-bubbles">
+  <a href="#shop" class="category-bubble" data-shop-category="Veg Pickles"><img src="assets/products/veg-pickles/Avakaya%20Pickle.jpg" alt="" loading="lazy"><span>Veg Pickles</span></a>
+  <a href="#shop" class="category-bubble" data-shop-category="Non-Veg Pickles"><img src="assets/products/non-veg-pickles/Boneless%20Chicken%20Pickle.jpg" alt="" loading="lazy"><span>Non-Veg Pickles</span></a>
+  <a href="#shop" class="category-bubble" data-shop-category="Sweets"><img src="assets/products/sweets/Regular%20Arisalu.jpg" alt="" loading="lazy"><span>Sweets</span></a>
+  <a href="#shop" class="category-bubble" data-shop-category="Karam Podis"><img src="assets/products/karam-podis/Karivepaku%20karam%20Podi.jpg" alt="" loading="lazy"><span>Karam Podis</span></a>
+  <a href="#shop" class="category-bubble" data-shop-category="Hot Snacks"><img src="assets/products/hot-snacks/Murukulu.jpg" alt="" loading="lazy"><span>Hot Snacks</span></a>
+ </div>
+</section>
+<main>
+<section class="hero hero-centered">
+ <div class="hero-copy"><p class="eyebrow">ROOTED IN ANDHRA • MADE WITH HEART</p><h1>Tradition in<br><em>Every Taste.</em></h1>
+ <p class="hero-lead">From the first spoon of pickle to the last bite of a favourite sweet, bring the warmth of homemade Andhra flavours to your table.</p>
+ <div class="hero-actions"><a class="btn primary" href="#shop">Explore the collection <span>↗</span></a><a class="text-link" href="https://wa.me/919966942039" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+ <div class="hero-note"><span>✦</span> A family-inspired taste of home</div></div>
+ <div class="hero-art"><img class="hero-brand-logo" src="assets/brand-logo-master.jpg" alt="Attha Kodals Homemade Foods logo"></div>
+</section>
+<section class="trust-strip" id="promise"><div><b>Andhra food traditions</b><small>Familiar favourites, thoughtfully gathered</small></div><div><b>Made for sharing</b><small>From our kitchen to your table</small></div><div><b>Delivery enquiries welcome</b><small>Ask about Andhra Pradesh, Telangana and beyond</small></div></section>
+<section class="section shop-section" id="shop">
+ <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>favourite.</em></h2><p class="muted">A thoughtful selection of Andhra pickles, podis, sweets and savoury snacks.</p></div><a class="text-link" href="#contact">Need help choosing? ↗</a></div>
+ <div class="featured-section"><div class="featured-heading"><div><p class="eyebrow">A FEW FROM THE COLLECTION</p><h3>Made for the <em>family table.</em></h3></div><p class="muted">A small selection from the collection. Ask us about availability.</p></div><div class="product-grid featured-grid" id="featuredGrid"></div></div>
+ <div class="catalogue-heading"><h3>Shop all</h3><label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Search the collection" aria-label="Search products"></label></div>
+ <div class="category-tabs" id="categoryTabs"><button class="active" data-category="All">All products</button><button data-category="Veg Pickles">Veg pickles</button><button data-category="Non-Veg Pickles">Non-veg pickles</button><button data-category="Sweets">Sweets</button><button data-category="Karam Podis">Karam podis</button><button data-category="Hot Snacks">Hot snacks</button></div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="story-section" id="story"><div><div class="story-image" aria-hidden="true"><img src="assets/products/veg-pickles/Gongura%20Pickle.jpg" alt="" loading="lazy"><img src="assets/products/non-veg-pickles/Boneless%20Chicken%20Pickle.jpg" alt="" loading="lazy"><img src="assets/products/sweets/Regular%20Arisalu.jpg" alt="" loading="lazy"><img src="assets/products/hot-snacks/Murukulu.jpg" alt="" loading="lazy"></div></div><div class="story-copy"><p class="eyebrow">A STORY OF HOME</p><h2>Some flavours<br>feel like <em>family.</em></h2><p>Attha Kodals Homemade Foods celebrates the familiar tastes that bring people together — traditional pickles, comforting podis, festive sweets and much-loved snacks.</p><p>Inspired by Andhra food traditions and the warmth of a home kitchen, every favourite has a place at the family table.</p><p class="telugu">మన ఇంటి రుచి... మీ ఇంటికి!</p><a class="btn outline" href="#shop">Discover the collection</a></div></section>
+<section class="why-section" aria-labelledby="why-title"><div class="why-heading"><p class="eyebrow">A LITTLE MORE PERSONAL</p><h2 id="why-title">Why choose <em>Attha Kodals?</em></h2><p>We bring together the foods and flavours that feel at home on an Andhra family table.</p></div><div class="why-points"><article><span>01</span><h3>Rooted in Andhra</h3><p>A collection inspired by familiar regional pickles, podis, sweets and snacks.</p></article><article><span>02</span><h3>Choices for every moment</h3><p>From a meal-time accompaniment to a festive sweet or a tea-time snack.</p></article><article><span>03</span><h3>Talk to us directly</h3><p>Ask about current availability, pack sizes and delivery before placing your order.</p></article></div></section>
+<section class="quote-band"><p>“Tradition in Every Taste.”</p><span>ATTHA KODALS HOMEMADE FOODS</span></section>
+<section class="social-section"><div><p class="eyebrow">A LITTLE MORE FROM OUR KITCHEN</p><h2>Follow along <em>on Instagram.</em></h2><p class="muted">See the latest updates and get in touch with Attha Kodals Homemade Foods.</p></div><a class="social-card" href="https://www.instagram.com/atthakodalshomemadefoods/" target="_blank" rel="noopener"><span class="social-mark" aria-hidden="true">◎</span><span><b>@atthakodalshomemadefoods</b><small>Visit our Instagram ↗</small></span></a></section>
+<section class="contact-section" id="contact"><div><p class="eyebrow">WE’D LOVE TO HEAR FROM YOU</p><h2>Let’s make it <em>homely.</em></h2><p class="muted">For product questions, orders and delivery enquiries, reach us directly.</p></div><div class="contact-card"><div><small>CALL OR WHATSAPP</small><b>+91 99669 42039</b><a href="https://wa.me/919966942039" target="_blank" rel="noopener">Chat with us ↗</a></div><div><small>VISIT / PICK-UP ADDRESS</small><b>1770/A, Gokul Plots, KPHB Phase 9</b><span>Kukatpally, Hyderabad, Telangana – 500085</span></div><div><small>FOLLOW ALONG</small><b>@atthakodalshomemadefoods</b><a href="https://www.instagram.com/atthakodalshomemadefoods/" target="_blank" rel="noopener">Instagram ↗</a></div><div><small>FOOD LICENCE</small><b>FSSAI: 23626052000518</b></div></div></section>
+</main>
+<footer><a class="footer-brand" href="#">ATTHA KODALS <span>HOMEMADE FOODS</span></a><p>Tradition in Every Taste.</p><small>© <span id="year"></span> Attha Kodals Homemade Foods. All rights reserved.</small><a href="admin.html" class="admin-link">Owner login</a></footer>
+<div class="cart-overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping bag"><div class="cart-head"><h3>Your bag</h3><button id="closeCart" aria-label="Close cart">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-foot"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><small>Shipping and delivery charges will be confirmed before order acceptance.</small><button class="btn primary full" id="checkoutBtn">Continue on WhatsApp ↗</button><small class="fineprint">Online payment is not enabled yet.</small></div></aside>
+<dialog class="product-dialog" id="productDialog" aria-labelledby="detailName"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close product details">×</button></form><div id="productDetail"></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="app.js"></script>
+</body></html>

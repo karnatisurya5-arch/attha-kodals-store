@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c2d">
+<title>Owner dashboard | Attha Kodals Homemade Foods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="upgrade.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="site-header admin-header">
+ <a class="brand" href="index.html"><img src="assets/brand-logo-master.jpg" alt=""><span><b>ATTHA KODALS</b><small>OWNER CONSOLE</small></span></a>
+ <a class="text-link" href="index.html">← View storefront</a>
+</header>
+<main class="admin-wrap">
+ <div class="admin-top"><div><p class="eyebrow">PRIVATE MANAGEMENT AREA</p><h1>Owner dashboard</h1><p class="muted">Manage the live catalogue and orders after the secure backend is connected.</p></div><span class="admin-status" id="modeStatus">Setup required</span></div>
+ <div class="admin-notice" id="adminMessage" role="status" aria-live="polite"></div>
+ <section class="admin-panel" id="setupPanel">
+  <h2>Secure setup required</h2>
+  <p>This dashboard uses Supabase Authentication, database row-level security and private owner access. It is not active until a Supabase project is configured.</p>
+  <ol>
+   <li>Run <code>supabase-schema.sql</code> in the project's SQL Editor.</li>
+   <li>Run <code>supabase-seed.sql</code> to load the 42 existing priced catalogue entries.</li>
+   <li>Create the owner's account in Supabase Authentication, then add its user ID to <code>public.admin_users</code> as role <code>owner</code>.</li>
+   <li>Set the project URL and public anon key in <code>config.js</code>. Never put a service-role key in website files.</li>
+  </ol>
+  <p class="muted">The public site works with its bundled catalogue while this is unconfigured. Dashboard access requires backend setup and an owner account.</p>
+  <a class="btn outline" href="README.md">Open setup guide</a>
+ </section>
+ <section class="admin-panel" id="loginPanel">
+  <h2>Owner sign in</h2>
+  <form id="loginForm" class="admin-form">
+   <label for="ownerEmail">Owner email</label><input id="ownerEmail" name="email" type="email" autocomplete="username" required>
+   <label for="ownerPassword">Password</label><input id="ownerPassword" name="password" type="password" autocomplete="current-password" required>
+   <button class="btn primary" id="loginButton" type="submit" disabled>Sign in</button>
+  </form>
+  <p class="muted" id="loginHelp">Enter backend configuration to enable secure sign-in.</p>
+ </section>
+ <section class="admin-dashboard hidden" id="dashboard">
+  <div class="dashboard-heading"><div><p class="eyebrow">SIGNED-IN OWNER</p><h2>Store management</h2></div><button class="btn outline" id="logoutButton" type="button">Sign out</button></div>
+  <section class="admin-panel">
+   <div class="panel-heading"><div><h2>Product catalogue</h2><p class="muted">Changes save to the shared database and appear on the storefront.</p></div><button class="btn outline hidden" id="seedButton" type="button">Load 42 starter products</button></div>
+   <form id="productForm" class="admin-form admin-grid">
+    <input id="productId" type="hidden">
+    <label>Product name<input id="productName" name="name" required maxlength="120"></label>
+    <label>Category<select id="productCategory" name="category" required><option>Veg Pickles</option><option>Non-Veg Pickles</option><option>Sweets</option><option>Karam Podis</option><option>Hot Snacks</option></select></label>
+    <label>Selling price (₹)<input id="productPrice" name="price" type="number" min="0" step="0.01" required></label>
+    <label>MRP (₹)<input id="productMrp" name="mrp" type="number" min="0" step="0.01"></label>
+    <label>Pack size<input id="productWeight" name="weight" required maxlength="40"></label>
+    <label class="check-label"><input id="productWeightPending" type="checkbox"> Pack size needs owner verification</label>
+    <label>Stock status<select id="productStock" name="stock_status"><option value="in_stock">Available</option><option value="out_of_stock">Out of stock</option><option value="preorder">Pre-order</option></select></label>
+    <label class="admin-wide">Description<textarea id="productDescription" name="description" rows="3" required maxlength="600"></textarea></label>
+    <label class="admin-wide">Product photo<input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>Upload an owner-approved product photograph (JPEG, PNG or WebP).</small></label>
+    <label class="check-label"><input id="productFeatured" type="checkbox"> Feature on homepage</label>
+    <label class="check-label"><input id="productActive" type="checkbox" checked> Visible in public catalogue</label>
+    <div class="admin-wide admin-actions"><button class="btn primary" type="submit" id="saveProductButton">Save product</button><button class="btn outline" type="button" id="clearProductButton">Clear form</button></div>
+   </form>
+   <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Price / size</th><th>Stock</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+  </section>
+  <section class="admin-panel">
+   <div class="panel-heading"><div><h2>Incoming orders</h2><p class="muted">Orders are visible here once a server-side checkout integration writes them to the database. WhatsApp enquiries are not automatically recorded.</p></div></div>
+   <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
+  </section>
+ </section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
